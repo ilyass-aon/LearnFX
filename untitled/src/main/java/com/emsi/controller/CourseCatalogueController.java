@@ -2,6 +2,7 @@ package com.emsi.controller;
 
 import com.emsi.model.entity.Cours;
 import com.emsi.service.CourseService; // Nous allons le créer à l'étape suivante
+import com.emsi.util.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -59,6 +60,23 @@ public class CourseCatalogueController {
         } catch (Exception e) {
             statusLabel.setText("Erreur de chargement des cours: " + e.getMessage());
             e.printStackTrace();
+        }
+        courseTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && courseTable.getSelectionModel().getSelectedItem() != null) {
+                Cours selectedCourse = courseTable.getSelectionModel().getSelectedItem();
+                viewCourseDetails(selectedCourse);
+            }
+        });
+    }
+
+    private void viewCourseDetails(Cours cours) {
+        //  Charger la scène de détail
+        CourseDetailController controller = SceneManager.loadScene(
+                "CourseDetailView.fxml",
+                "Détail du Cours : " + cours.getTitre()
+        );
+        if (controller != null) {
+            controller.setCourse(cours);
         }
     }
 

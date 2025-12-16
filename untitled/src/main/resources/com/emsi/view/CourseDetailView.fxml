@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.emsi.controller.CourseDetailController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <top>
+        <Label fx:id="courseTitleLabel" text="Détail du Cours : [Titre]" style="-fx-font-size: 20px; -fx-font-weight: bold;" BorderPane.alignment="CENTER" />
+    </top>
+    <center>
+        <HBox spacing="15.0">
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <Label text="Chapitres du Cours" style="-fx-font-weight: bold;" />
+                <TableView fx:id="chapterTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="orderColumn" prefWidth="50.0" text="Ordre" />
+                        <TableColumn fx:id="chapterTitleColumn" prefWidth="300.0" text="Titre du Chapitre" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <Label text="Étudiants Inscrits" style="-fx-font-weight: bold;" />
+                <TableView fx:id="inscriptionTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="studentNameColumn" prefWidth="150.0" text="Nom de l'Étudiant" />
+                        <TableColumn fx:id="progressionColumn" prefWidth="80.0" text="Progression (%)" />
+                        <TableColumn fx:id="noteValueColumn" prefWidth="80.0" text="Note Finale" />
+                        <TableColumn fx:id="actionNoteColumn" prefWidth="100.0" text="Saisir Note" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+    <bottom>
+        <Button text="&lt; Retour au Catalogue" onAction="#handleBackToCatalogue" BorderPane.alignment="CENTER_LEFT" />
+    </bottom>
+</BorderPane>

@@ -46,7 +46,7 @@ public class InscriptionService {
             );
         }
 
-        // cree une nouvelle inscription
+
         Inscription nouvelleInscription = new Inscription();
         nouvelleInscription.setEtudiant(etudiant);
         nouvelleInscription.setCours(cours);
