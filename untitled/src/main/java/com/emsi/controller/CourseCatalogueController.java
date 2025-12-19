@@ -224,6 +224,24 @@ public class CourseCatalogueController {
         }
     }
 
+    @FXML
+    private void handleNewTeacher() {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("/com/emsi/view/TeacherFormView.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("Nouvel Enseignant");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(new Scene(root));
+
+            TeacherFormController controller = loader.getController();
+            controller.setDialogStage(stage);
+            stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     private void refreshTable() {
         loadCourses();
     }

@@ -24,7 +24,7 @@ public class App extends Application {
         // Optionnel : Initialisation de la SessionFactory au démarrage
         HibernateUtil.getSessionFactory();
         System.out.println("Hibernate SessionFactory initialisée pour l'application JavaFX.");
-        new DataInitializer().initializeData();
+       // new DataInitializer().initializeData();
     }
 
     @Override

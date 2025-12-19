@@ -217,22 +217,32 @@ public class CourseDetailController {
     // ajouter un chapitre.
     @FXML
     private void handleAddChapter() {
-        String title = newChapterTitleField.getText();
-        String orderStr = newChapterOrderField.getText();
+        try {
+            String title = newChapterTitleField.getText();
+            String orderStr = newChapterOrderField.getText();
 
-        if (!title.isEmpty() && !orderStr.isEmpty()) {
-            try {
-                int order = Integer.parseInt(orderStr);
-                Chapitre newChapter = new Chapitre(null, title, order, selectedCourse);
-                chapitreDao.save(newChapter);
+            if (title.isEmpty() || orderStr.isEmpty()) return;
 
-                // Rafraîchir l'interface
-                setCourse(selectedCourse); // Recharge tout le cours
-                newChapterTitleField.clear();
-                newChapterOrderField.clear();
-            } catch (NumberFormatException e) {
-                System.err.println("L'ordre doit être un nombre.");
-            }
+            int order = Integer.parseInt(orderStr);
+
+            //  Création de l'objet (Liaison BD via Hibernate)
+            Chapitre newChapter = new Chapitre();
+            newChapter.setTitre(title);
+            newChapter.setOrdre(order);
+            newChapter.setCours(selectedCourse); // Liaison avec le cours actuel
+
+            // Sauvegarde en base de données
+            new GenericDaoImpl<>(Chapitre.class).save(newChapter);
+
+            // Rafraîchir l'interface
+            refreshCourseData();
+
+            // Nettoyage des champs
+            newChapterTitleField.clear();
+            newChapterOrderField.clear();
+
+        } catch (NumberFormatException e) {
+            System.err.println("L'ordre doit être un nombre.");
         }
     }
 
@@ -240,12 +250,21 @@ public class CourseDetailController {
     @FXML
     private void handleEnrollStudent() {
         Etudiant selectedEtudiant = availableStudentsComboBox.getValue();
+
         if (selectedEtudiant != null) {
+            // Liaison BD via le Service (qui utilise le DAO)
             inscriptionService.inscrireEtudiant(selectedEtudiant.getId(), selectedCourse.getId());
 
             // Rafraîchir l'interface
-            setCourse(selectedCourse);
+            refreshCourseData();
             loadAvailableStudents();
         }
+    }
+    private void refreshCourseData() {
+        // On recharge le cours depuis la BD pour avoir les dernières listes (chapitres/inscrits)
+        this.selectedCourse = courseService.findCourseDetailsById(selectedCourse.getId());
+
+        loadChapterData();      // Met à jour chapterTable
+        loadInscriptionData();  // Met à jour inscriptionTable
     }
 }

@@ -10,27 +10,40 @@
     <padding>
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
     </padding>
+
     <top>
-        <Label text="Catalogue des Cours (LearnFX)" style="-fx-font-size: 24px; -fx-font-weight: bold;" BorderPane.alignment="CENTER" />
-        <Button text="+ Étudiant" onAction="#handleNewStudent" style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <Label text="Catalogue des Cours " style="-fx-font-size: 24px; -fx-font-weight: bold;" BorderPane.alignment="CENTER" />
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="+ Étudiant" onAction="#handleNewStudent"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+                <Button text="+ Enseignant" onAction="#handleNewTeacher"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+                <Region HBox.hgrow="ALWAYS" />
+            </HBox>
+            <Separator />
+        </VBox>
     </top>
+
     <center>
         <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10.0" />
+            </padding>
             <children>
-                <HBox spacing="10.0">
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
                     <children>
-                        <Label text="Filtres :"/>
+                        <Label text="Filtres :" style="-fx-font-weight: bold;"/>
                         <TextField fx:id="filterByTeacher" promptText="Par Enseignant"/>
                         <TextField fx:id="filterByLevel" promptText="Par Niveau"/>
-                        <Button text="Rechercher" onAction="#handleFilterAction"/>
+                        <Button text="Rechercher" onAction="#handleFilterAction" style="-fx-cursor: hand;"/>
                         <Region HBox.hgrow="ALWAYS" />
                         <Button text="+ Nouveau Cours"
-                        onAction="#handleNewCourse"
-                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                 onAction="#handleNewCourse"
+                                 style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
                     </children>
-                    <padding>
-                        <Insets bottom="5.0" top="5.0" />
-                    </padding>
                 </HBox>
 
                 <TableView fx:id="courseTable" VBox.vgrow="ALWAYS">
@@ -39,14 +52,18 @@
                         <TableColumn fx:id="levelColumn" prefWidth="100.0" text="Niveau" />
                         <TableColumn fx:id="teacherColumn" prefWidth="150.0" text="Enseignant" />
                         <TableColumn fx:id="studentsColumn" prefWidth="80.0" text="Inscrits" />
-                        <TableColumn fx:id="actionsColumn" prefWidth="150.0" text="Actions" />
-                        <TableColumn fx:id="actionColumn" prefWidth="120.0" text="Actions" />
+                        <TableColumn fx:id="actionColumn" prefWidth="150.0" text="Actions" />
                     </columns>
                 </TableView>
             </children>
         </VBox>
     </center>
+
     <bottom>
-        <Label text="Total des cours : 0" fx:id="statusLabel" BorderPane.alignment="CENTER_LEFT" />
+        <Label text="Total des cours : 0" fx:id="statusLabel" BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="5.0" />
+            </padding>
+        </Label>
     </bottom>
 </BorderPane>
