@@ -10,6 +10,8 @@
         <property name="hibernate.format_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">create-drop</property>
 
+        <property name="hbm2ddl.auto">update</property>
+
         <mapping class="com.emsi.model.entity.Enseignant"/>
         <mapping class="com.emsi.model.entity.Etudiant"/>
         <mapping class="com.emsi.model.entity.Cours"/>

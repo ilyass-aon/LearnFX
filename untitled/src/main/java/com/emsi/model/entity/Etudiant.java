@@ -3,6 +3,9 @@ package com.emsi.model.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "ETUDIANT")
 @Data
@@ -20,5 +23,13 @@ public class Etudiant {
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    // Nous ajouterons la liste des Inscriptions plus tard (One-to-Many vers Inscription)
+    @OneToMany(mappedBy = "etudiant", cascade = CascadeType.ALL)
+    private Set<Inscription> inscriptions;
+
+    public Etudiant(Long id, String nom, String email) {
+        this.id = id;
+        this.nom = nom;
+        this.email = email;
+        this.inscriptions = new HashSet<>(); // Initialisation par défaut
+    }
 }

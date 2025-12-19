@@ -40,5 +40,9 @@ public class CourseService {
         }
     }
 
-    // Ajoutez ici les méthodes de filtrage (ex: findByEnseignant(Long enseignantId))
+    public void deleteCourse(Long id) {
+        coursDao.findById(id).ifPresent(cours -> coursDao.delete(cours));
+    }
+
+
 }

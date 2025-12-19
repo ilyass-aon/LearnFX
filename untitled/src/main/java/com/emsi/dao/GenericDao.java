@@ -17,4 +17,5 @@ public interface GenericDao<T> {
     List<T> findAll();
 
     void delete(T entity);
+
 }

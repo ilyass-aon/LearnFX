@@ -12,6 +12,7 @@
     </padding>
     <top>
         <Label text="Catalogue des Cours (LearnFX)" style="-fx-font-size: 24px; -fx-font-weight: bold;" BorderPane.alignment="CENTER" />
+        <Button text="+ Étudiant" onAction="#handleNewStudent" style="-fx-background-color: #3498db; -fx-text-fill: white;" />
     </top>
     <center>
         <VBox spacing="10.0" BorderPane.alignment="CENTER">
@@ -23,7 +24,9 @@
                         <TextField fx:id="filterByLevel" promptText="Par Niveau"/>
                         <Button text="Rechercher" onAction="#handleFilterAction"/>
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button text="Créer un Cours" onAction="#handleCreateCourse"/>
+                        <Button text="+ Nouveau Cours"
+                        onAction="#handleNewCourse"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
                     </children>
                     <padding>
                         <Insets bottom="5.0" top="5.0" />
@@ -37,6 +40,7 @@
                         <TableColumn fx:id="teacherColumn" prefWidth="150.0" text="Enseignant" />
                         <TableColumn fx:id="studentsColumn" prefWidth="80.0" text="Inscrits" />
                         <TableColumn fx:id="actionsColumn" prefWidth="150.0" text="Actions" />
+                        <TableColumn fx:id="actionColumn" prefWidth="120.0" text="Actions" />
                     </columns>
                 </TableView>
             </children>

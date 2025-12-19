@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.emsi.controller.CourseFormController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Ajouter un Nouveau Cours" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <Label text="Titre du cours :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="titleField" promptText="Ex: Programmation Mobile" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Niveau :" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="levelField" promptText="Ex: M1, L3..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Enseignant :" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <ComboBox fx:id="teacherComboBox" prefWidth="200.0" promptText="Sélectionner un prof" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+    </GridPane>
+
+    <Label fx:id="errorLabel" text="" style="-fx-text-fill: red;" wrapText="true" />
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" />
+        <Button text="Créer le Cours" onAction="#handleSave" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+    </HBox>
+</VBox>

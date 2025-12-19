@@ -59,14 +59,11 @@ public class GenericDaoImpl<T> implements GenericDao<T> {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            session.remove(entity);
+            session.remove(entity); // Utilise remove pour JPA/Hibernate
             transaction.commit();
         } catch (Exception e) {
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
+            if (transaction != null) transaction.rollback();
             e.printStackTrace();
-            throw new RuntimeException("Erreur lors de la suppression de l'entité", e);
         }
     }
 }
